@@ -19,7 +19,7 @@ This is a practice repository where I'm learning how to use GitHub.
 Clone this repository and explore the files.
 
 ```bash
-git clone https://github.com/HarleyQuynn7780/my-first-project.git
+git clone https://github.com/Harleyquinn7780/My-First-Project.git
 ```
 
 ## Sample Package & Tests
@@ -43,4 +43,4 @@ genbadge coverage -i coverage.xml -o coverage.svg
 ```
 
 ## Author
-Lisa Drown — [@yHarleyQuynn](https://github.com/HarleyQuynn7780)
+Lisa Drown — [@Harleyquinn7780](https://github.com/Harleyquinn7780)
