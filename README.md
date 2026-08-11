@@ -3,6 +3,7 @@ SIS2026
 
 [![CI](https://github.com/Harleyquinn7780/My-First-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/Harleyquinn7780/My-First-Project/actions/workflows/ci.yml)
 ![Coverage](./coverage.svg)
+[![codecov](https://codecov.io/gh/Harleyquinn7780/My-First-Project/branch/main/graph/badge.svg)](https://codecov.io/gh/Harleyquinn7780/My-First-Project)
 
 Welcome to my first GitHub repository! 🎉
 

@@ -22,6 +22,13 @@ jobs:
           pip install -r requirements-dev.txt
       - name: Run tests with coverage
         run: python -m pytest
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: false
+          # Optional for public repos; set the secret to use authenticated uploads.
+          token: ${{ secrets.CODECOV_TOKEN }}
       - name: Update coverage badge
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
