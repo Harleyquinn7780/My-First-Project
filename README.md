@@ -31,6 +31,8 @@ unit testing and coverage:
 - `string_utils` — `reverse`, `is_palindrome`, `word_count`, `capitalize_words`
 - `geometry` — `circle_area`, `rectangle_area`, `triangle_area`, `hypotenuse`
 - `sequences` — `factorial`, `fibonacci`, `is_prime`, `gcd`
+- `temperature` — `celsius_to_fahrenheit`, `fahrenheit_to_celsius`, `celsius_to_kelvin`, `kelvin_to_celsius`
+- `collections_utils` — `unique`, `chunk`, `flatten`, `frequencies`
 
 ### Running the tests
 ```bash
