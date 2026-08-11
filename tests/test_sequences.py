@@ -49,3 +49,16 @@ def test_gcd():
     assert gcd(0, 5) == 5
     assert gcd(-12, 8) == 4
     assert gcd(0, 0) == 0
+
+
+@pytest.mark.parametrize("bad", [2.5, "3", None, True])
+@pytest.mark.parametrize("func", [factorial, fibonacci, is_prime])
+def test_non_int_input_raises(func, bad):
+    with pytest.raises(TypeError):
+        func(bad)
+
+
+@pytest.mark.parametrize("args", [(12.5, 5), (5, 12.5), (True, 5)])
+def test_gcd_non_int_input_raises(args):
+    with pytest.raises(TypeError):
+        gcd(*args)
