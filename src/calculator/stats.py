@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-Number = float | int
+from calculator._types import Number
 
 
 def _require_non_empty(values: Sequence[Number]) -> None:
