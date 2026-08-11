@@ -2,26 +2,30 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterable
 
-Number = float | int
-
-
-def _require_non_empty(values: Sequence[Number]) -> None:
-    if len(values) == 0:
-        raise ValueError("values must not be empty")
+from calculator._validation import Number, require_numbers
 
 
-def mean(values: Sequence[Number]) -> float:
-    """Return the arithmetic mean of ``values``."""
-    _require_non_empty(values)
-    return sum(values) / len(values)
+def mean(values: Iterable[Number]) -> float:
+    """Return the arithmetic mean of ``values``.
+
+    Raises:
+        TypeError: If ``values`` is not an iterable of numbers.
+        ValueError: If ``values`` is empty.
+    """
+    numbers = require_numbers(values)
+    return sum(numbers) / len(numbers)
 
 
-def median(values: Sequence[Number]) -> float:
-    """Return the median of ``values``."""
-    _require_non_empty(values)
-    ordered = sorted(values)
+def median(values: Iterable[Number]) -> float:
+    """Return the median of ``values``.
+
+    Raises:
+        TypeError: If ``values`` is not an iterable of numbers.
+        ValueError: If ``values`` is empty.
+    """
+    ordered = sorted(require_numbers(values))
     n = len(ordered)
     mid = n // 2
     if n % 2 == 1:
@@ -29,13 +33,23 @@ def median(values: Sequence[Number]) -> float:
     return (ordered[mid - 1] + ordered[mid]) / 2
 
 
-def variance(values: Sequence[Number]) -> float:
-    """Return the population variance of ``values``."""
-    _require_non_empty(values)
-    mu = mean(values)
-    return sum((x - mu) ** 2 for x in values) / len(values)
+def variance(values: Iterable[Number]) -> float:
+    """Return the population variance of ``values``.
+
+    Raises:
+        TypeError: If ``values`` is not an iterable of numbers.
+        ValueError: If ``values`` is empty.
+    """
+    numbers = require_numbers(values)
+    mu = mean(numbers)
+    return sum((x - mu) ** 2 for x in numbers) / len(numbers)
 
 
-def std_dev(values: Sequence[Number]) -> float:
-    """Return the population standard deviation of ``values``."""
+def std_dev(values: Iterable[Number]) -> float:
+    """Return the population standard deviation of ``values``.
+
+    Raises:
+        TypeError: If ``values`` is not an iterable of numbers.
+        ValueError: If ``values`` is empty.
+    """
     return variance(values) ** 0.5

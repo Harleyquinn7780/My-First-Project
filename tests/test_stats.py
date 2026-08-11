@@ -28,3 +28,23 @@ def test_std_dev():
 def test_empty_raises(func):
     with pytest.raises(ValueError):
         func([])
+
+
+@pytest.mark.parametrize("func", [mean, median, variance, std_dev])
+@pytest.mark.parametrize("bad", [None, 5, "123", [1, "2"], [1, None]])
+def test_non_numeric_values_raise_type_error(func, bad):
+    with pytest.raises(TypeError):
+        func(bad)
+
+
+@pytest.mark.parametrize("func", [mean, median, variance, std_dev])
+def test_empty_generator_raises_value_error(func):
+    with pytest.raises(ValueError):
+        func(x for x in [])
+
+
+@pytest.mark.parametrize("func", [mean, median, variance, std_dev])
+def test_accepts_generators(func):
+    assert func(x for x in [2, 4, 4, 4, 5, 5, 7, 9]) == pytest.approx(
+        func([2, 4, 4, 4, 5, 5, 7, 9])
+    )

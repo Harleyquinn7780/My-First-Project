@@ -1,3 +1,5 @@
+import pytest
+
 from calculator.string_utils import (
     capitalize_words,
     is_palindrome,
@@ -26,3 +28,10 @@ def test_word_count():
 def test_capitalize_words():
     assert capitalize_words("hello world") == "Hello World"
     assert capitalize_words("") == ""
+
+
+@pytest.mark.parametrize("func", [reverse, is_palindrome, word_count, capitalize_words])
+@pytest.mark.parametrize("bad", [None, 123, ["a"], b"abc"])
+def test_non_string_input_raises_type_error(func, bad):
+    with pytest.raises(TypeError):
+        func(bad)

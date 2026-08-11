@@ -34,3 +34,25 @@ def test_power():
     assert power(2, 3) == 8
     assert power(9, 0.5) == 3.0
     assert power(5, 0) == 1
+
+
+@pytest.mark.parametrize(
+    "func", [add, subtract, multiply, divide, power]
+)
+@pytest.mark.parametrize("bad", ["3", None, True, [1], 2 + 3j])
+def test_non_numeric_arguments_raise_type_error(func, bad):
+    with pytest.raises(TypeError):
+        func(bad, 1)
+    with pytest.raises(TypeError):
+        func(1, bad)
+
+
+def test_zero_to_negative_power_raises():
+    with pytest.raises(ZeroDivisionError):
+        power(0, -1)
+
+
+def test_negative_base_with_fractional_exponent_raises():
+    with pytest.raises(ValueError):
+        power(-8, 0.5)
+    assert power(-2, 3) == -8
