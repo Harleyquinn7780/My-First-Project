@@ -9,6 +9,9 @@ description = "A practice project with a sample calculator package and unit test
 readme = "README.md"
 requires-python = ">=3.10"
 
+[project.scripts]
+calculator = "calculator.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

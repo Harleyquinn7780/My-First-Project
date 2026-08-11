@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-Number = float | int
+from calculator._types import Number
 
 
 def add(a: Number, b: Number) -> Number:
