@@ -1,6 +1,9 @@
 # My-First-Project
 SIS2026
 
+[![CI](https://github.com/Harleyquinn7780/My-First-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/Harleyquinn7780/My-First-Project/actions/workflows/ci.yml)
+![Coverage](./coverage.svg)
+
 Welcome to my first GitHub repository! 🎉
 
 ## About
@@ -17,6 +20,26 @@ Clone this repository and explore the files.
 
 ```bash
 git clone https://github.com/HarleyQuynn7780/my-first-project.git
+```
+
+## Sample Package & Tests
+This repo includes a small `calculator` package (`src/calculator/`) used to practice
+unit testing and coverage:
+
+- `operations` — arithmetic (`add`, `subtract`, `multiply`, `divide`, `power`)
+- `stats` — `mean`, `median`, `variance`, `std_dev`
+- `string_utils` — `reverse`, `is_palindrome`, `word_count`, `capitalize_words`
+- `geometry` — `circle_area`, `rectangle_area`, `triangle_area`, `hypotenuse`
+- `sequences` — `factorial`, `fibonacci`, `is_prime`, `gcd`
+
+### Running the tests
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+Coverage is reported automatically (`--cov=calculator`). To refresh the coverage badge:
+```bash
+genbadge coverage -i coverage.xml -o coverage.svg
 ```
 
 ## Author
