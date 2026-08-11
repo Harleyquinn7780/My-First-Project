@@ -48,3 +48,10 @@ def test_accepts_generators(func):
     assert func(x for x in [2, 4, 4, 4, 5, 5, 7, 9]) == pytest.approx(
         func([2, 4, 4, 4, 5, 5, 7, 9])
     )
+
+
+@pytest.mark.parametrize("func", [mean, median, variance, std_dev])
+@pytest.mark.parametrize("bad", [b"12", bytearray(b"12"), memoryview(b"12")])
+def test_bytes_like_values_raise_type_error(func, bad):
+    with pytest.raises(TypeError):
+        func(bad)

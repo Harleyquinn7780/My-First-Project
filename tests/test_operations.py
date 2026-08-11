@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from calculator.operations import add, divide, multiply, power, subtract
@@ -56,3 +58,9 @@ def test_negative_base_with_fractional_exponent_raises():
     with pytest.raises(ValueError):
         power(-8, 0.5)
     assert power(-2, 3) == -8
+
+
+def test_non_finite_exponent_with_negative_base_is_allowed():
+    assert power(-1, float("inf")) == 1.0
+    assert power(-2, float("inf")) == float("inf")
+    assert math.isnan(power(-1, float("nan")))

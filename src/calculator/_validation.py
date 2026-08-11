@@ -34,11 +34,14 @@ def require_numbers(values: object, name: str = "values") -> tuple[Number, ...]:
     """Return ``values`` as a tuple of numbers.
 
     Raises:
-        TypeError: If ``values`` is not an iterable of numbers, or is a ``str``
-            (iterating one character-by-character is never intended here).
+        TypeError: If ``values`` is not an iterable of numbers, or is text or
+            bytes-like (iterating those yields characters or byte values, which
+            would quietly produce a plausible-looking result).
         ValueError: If ``values`` is empty.
     """
-    if isinstance(values, str) or not isinstance(values, Iterable):
+    if isinstance(values, (str, bytes, bytearray, memoryview)) or not isinstance(
+        values, Iterable
+    ):
         raise TypeError(
             f"{name} must be an iterable of numbers, got {type(values).__name__}"
         )
